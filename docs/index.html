@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT vakances valsts un pašvaldību sektorā</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1d1f22; --muted: #6b6f76;
+    --line: #e4e2dc; --accent: #9e1b32; --accent-soft: #f6e8ea;
+    --ai: #2c5b8f; --ai-soft: #e7eef6; --new: #2f7a4b; --new-soft: #e5f2ea;
+    --warn: #a35a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+
+  header { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end;
+    justify-content: space-between; border-bottom: 3px solid var(--accent); padding-bottom: 18px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin-top: 4px; }
+  .refresh { display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    background: var(--accent); color: #fff; padding: 9px 14px; border-radius: 6px; font-weight: 600; }
+  .refresh:hover { filter: brightness(1.1); }
+  .refresh[hidden] { display: none; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px; margin: 22px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 13px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .controls input[type=search], .controls select {
+    font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .controls input[type=search] { flex: 1 1 220px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; border: 0; background: #fff; padding: 7px 11px; cursor: pointer; color: var(--muted); }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+
+  .count { color: var(--muted); margin: 18px 2px 8px; font-size: 14px; }
+  .list { display: grid; gap: 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+    padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 6px 20px; }
+  .card h2 { margin: 0; font-size: 17px; line-height: 1.35; }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a:hover { color: var(--accent); text-decoration: underline; }
+  .salary { text-align: right; font-weight: 700; font-size: 17px; white-space: nowrap;
+    font-variant-numeric: tabular-nums; }
+  .salary small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--muted); font-size: 13.5px; }
+  .meta .soon { color: var(--warn); font-weight: 600; }
+  .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #f0efea; color: var(--muted); }
+  .tag.ai { background: var(--ai-soft); color: var(--ai); }
+  .tag.new { background: var(--new-soft); color: var(--new); font-weight: 600; }
+
+  .empty, .error { background: var(--panel); border: 1px dashed var(--line); border-radius: 8px;
+    padding: 28px; text-align: center; color: var(--muted); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
+  footer a { color: inherit; }
+
+  @media (max-width: 600px) {
+    .card { grid-template-columns: 1fr; }
+    .salary { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>IT vakances</h1>
+      <div class="sub">NVA reģistrētās vakances informācijas tehnoloģiju jomā · <span id="updated">ielādē…</span></div>
+    </div>
+    <a class="refresh" id="refresh" hidden target="_blank" rel="noopener">↻ Atjaunot tagad</a>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="controls">
+    <input type="search" id="q" placeholder="Meklēt amatu vai vietu…" aria-label="Meklēt">
+    <div class="seg" id="source" role="group" aria-label="Avots">
+      <button data-v="all" class="on">Visas</button>
+      <button data-v="kategorija">IT kategorija</button>
+      <button data-v="mi">Atrada MI</button>
+    </div>
+    <select id="place" aria-label="Vieta"><option value="">Visas vietas</option></select>
+    <select id="sort" aria-label="Kārtot">
+      <option value="updated">Jaunākās vispirms</option>
+      <option value="salary">Lielākā alga</option>
+      <option value="deadline">Tuvākais termiņš</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="onlyNew"> tikai jaunās</label>
+  </section>
+
+  <div class="count" id="count"></div>
+  <section class="list" id="list"></section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+// Ja lapa nav uz github.io, ieraksti šeit repozitoriju, piem. "vards/it-vakances"
+const REPO = "";
+const NEW_DAYS = 3;   // cik dienas vakance skaitās "jauna"
+
+const $ = (id) => document.getElementById(id);
+const state = { source: "all", q: "", place: "", sort: "updated", onlyNew: false };
+let DATA = null;
+
+function repoSlug() {
+  if (REPO) return REPO;
+  const h = location.hostname;
+  if (h.endsWith(".github.io")) {
+    const owner = h.split(".")[0];
+    const repo = location.pathname.split("/").filter(Boolean)[0] || `${owner}.github.io`;
+    return `${owner}/${repo}`;
+  }
+  return null;
+}
+
+function niceTitle(t) {
+  let s = t.toLocaleLowerCase("lv").replace(/\s*\/\s*/g, " / ").replace(/\s+/g, " ").trim();
+  s = s.replace(/\(it\)/g, "(IT)").replace(/\bikt\b/g, "IKT");
+  return s.charAt(0).toLocaleUpperCase("lv") + s.slice(1);
+}
+
+function placeOf(loc) {
+  const parts = loc.split(",").map((p) => p.trim()).filter(Boolean);
+  const last = parts[parts.length - 1] || "";
+  return last.replace(/ nov$/, " nov.");
+}
+
+function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+const today = new Date(); today.setHours(0, 0, 0, 0);
+
+function fmtMoney(n) {
+  return n.toLocaleString("lv-LV", { maximumFractionDigits: n < 100 ? 2 : 0 });
+}
+function salaryText(v) {
+  const a = v.salary_from, b = v.salary_to;
+  if (a == null && b == null) return "—";
+  if (a == null || b == null || a === b) return fmtMoney(a ?? b);
+  return `${fmtMoney(a)}–${fmtMoney(b)}`;
+}
+function fmtDate(s) {
+  if (!s) return "—";
+  const d = parseDate(s);
+  return d.toLocaleDateString("lv-LV", { day: "numeric", month: "short", year: "numeric" });
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function isNew(v) { return v.first_seen && daysBetween(parseDate(v.first_seen), today) < NEW_DAYS; }
+
+function render() {
+  const q = state.q.toLocaleLowerCase("lv");
+  let rows = DATA.vacancies.filter((v) =>
+    (state.source === "all" || v.source === state.source) &&
+    (!state.place || placeOf(v.location) === state.place) &&
+    (!state.onlyNew || isNew(v)) &&
+    (!q || (v.title + " " + v.location).toLocaleLowerCase("lv").includes(q))
+  );
+
+  const monthly = (v) => {
+    const top = v.salary_to ?? v.salary_from ?? 0;
+    return v.salary_unit === "€/h" ? top * 168 : top;
+  };
+  rows.sort({
+    updated: (a, b) => b.updated.localeCompare(a.updated),
+    salary: (a, b) => monthly(b) - monthly(a),
+    deadline: (a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"),
+  }[state.sort]);
+
+  $("count").textContent = `Rāda ${rows.length} no ${DATA.vacancies.length}`;
+  $("list").innerHTML = rows.length ? rows.map(card).join("") :
+    `<div class="empty">Nav vakanču, kas atbilst izvēlētajiem filtriem.</div>`;
+}
+
+function card(v) {
+  const left = v.deadline ? daysBetween(today, parseDate(v.deadline)) : null;
+  const deadline = left == null ? "" :
+    `<span class="${left <= 3 ? "soon" : ""}">Pieteikties līdz ${fmtDate(v.deadline)}` +
+    (left === 0 ? " (šodien)" : left > 0 && left <= 7 ? ` (${left} d.)` : "") + `</span>`;
+  const tags = [
+    isNew(v) ? `<span class="tag new">Jauna</span>` : "",
+    v.source === "mi" ? `<span class="tag ai" title="NVA kategorija: ${esc(v.category)}">MI atrada · ${esc(v.category)}</span>` : "",
+    v.load ? `<span class="tag">${esc(v.load)}</span>` : "",
+    v.work_time ? `<span class="tag">${esc(v.work_time)}</span>` : "",
+    v.hours_week ? `<span class="tag">${v.hours_week} h nedēļā</span>` : "",
+  ].join("");
+  return `<article class="card">
+    <h2><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(niceTitle(v.title))}</a></h2>
+    <div class="salary">${salaryText(v)} €<small>${v.salary_unit === "€/h" ? "stundā" : "mēnesī, bruto"}</small></div>
+    <div class="meta">
+      <span>📍 ${esc(v.location || "—")}</span>
+      ${deadline}
+      <span>Reģ. Nr. ${esc(v.employer_reg)}</span>
+      <span>Atjaunota ${fmtDate(v.updated)}</span>
+    </div>
+    <div class="tags">${tags}</div>
+  </article>`;
+}
+
+function renderHeader() {
+  const d = new Date(DATA.updated_at);
+  $("updated").textContent = "pārbaudīts " + d.toLocaleString("lv-LV",
+    { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const newCount = DATA.vacancies.filter(isNew).length;
+  $("stats").innerHTML = [
+    [DATA.vacancies.length, "aktīvas IT vakances"],
+    [DATA.count_category, "NVA kategorijā “IT”"],
+    [DATA.count_ai, "MI atrada citās kategorijās"],
+    [newCount, `jaunas pēdējās ${NEW_DAYS} dienās`],
+  ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  const places = [...new Set(DATA.vacancies.map((v) => placeOf(v.location)))].filter(Boolean)
+    .sort((a, b) => a.localeCompare(b, "lv"));
+  $("place").innerHTML += places.map((p) => `<option>${esc(p)}</option>`).join("");
+
+  const slug = repoSlug();
+  if (slug) {
+    $("refresh").href = `https://github.com/${slug}/actions/workflows/update.yml`;
+    $("refresh").title = "Atver GitHub Actions — spied “Run workflow”, pēc ~1 min pārlādē lapu";
+    $("refresh").hidden = false;
+  }
+
+  $("footer").innerHTML =
+    `Avots: <a href="${esc(DATA.dataset_page)}" target="_blank" rel="noopener">data.gov.lv · NVA “Vakances”</a> (CC0), ` +
+    `apstrādātas ${DATA.total_rows} vakances. ` +
+    `“MI atrada” — amati, kurus NVA ielikusi citā kategorijā, bet Claude${DATA.model ? ` (${esc(DATA.model)})` : ""} atzina par IT darbu.`;
+}
+
+function bind() {
+  $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
+  $("place").addEventListener("change", (e) => { state.place = e.target.value; render(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("onlyNew").addEventListener("change", (e) => { state.onlyNew = e.target.checked; render(); });
+  $("source").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.source = b.dataset.v;
+    $("source").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    render();
+  });
+}
+
+async function load() {
+  if (window.__VACANCIES__) return window.__VACANCIES__;   // priekšskatījumam bez servera
+  const r = await fetch("data/vacancies.json", { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+load().then((d) => { DATA = d; renderHeader(); bind(); render(); })
+  .catch(() => {
+    $("updated").textContent = "dati nav pieejami";
+    $("list").innerHTML = `<div class="error">Neizdevās ielādēt data/vacancies.json.</div>`;
+  });
+</script>
+</body>
+</html>

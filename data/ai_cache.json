@@ -1,0 +1,132 @@
+{
+  "BIBLIOTĒKU INFORMĀCIJAS SPECIĀLISTS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "DATU AIZSARDZĪBAS SPECIĀLISTS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "DATU ANALĪTIĶIS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "DATU IEVADES OPERATORS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ELEKTRONIKAS /KONTROLMĒRAPARĀTU TEHNIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ELEKTRONIKAS MEHĀNIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ELEKTROTĪKLU DISPEČERS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ELEKTROTĪKLU ELEKTRIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ENERGOSISTĒMU INŽENIERIS/ ENERGOPĀRVALDNIEKS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "FINANŠU ANALĪTIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS SISTĒMAS DROŠĪBAS PĀRVALDNIEKS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS SISTĒMU ADMINISTRATORS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS SISTĒMU DROŠĪBAS ADMINISTRATORS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS SISTĒMU UZTURĒTĀJS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS TEHNOLOĢIJU PROJEKTU VADĪTĀJS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "INFORMĀCIJAS TEHNOLOĢIJU STRUKTŪRVIENĪBAS VADĪTĀJS /DIREKTORS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "IZGLĪTĪBAS PROGRAMMAS/ NODAĻAS DIREKTORS/ VADĪTĀJS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "NODARBINĀTĪBAS ANALĪTIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "SILTUMAPGĀDES UN APKURES SISTĒMU TEHNIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "SISTĒMANALĪTIĶIS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "SKAITĻOTĀJU /DATU BĀZES ANALĪTIĶIS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "SKAITĻOŠANAS SISTĒMU ANALĪTIĶIS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "TELESAKARU/ TELEKOMUNIKĀCIJU INŽENIERIS": {
+    "it": true,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "TELEVĪZIJAS/RADIO PROGRAMMAS DIREKTORS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "UZVEDĪBAS ANALĪTIĶIS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  },
+  "ĀRĒJO ŪDENSAPGĀDES UN KANALIZĀCIJAS TĪKLU MONTĒTĀJS": {
+    "it": false,
+    "model": "claude (sākotnējais saraksts)",
+    "date": "2026-12-12"
+  }
+}

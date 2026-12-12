@@ -92,7 +92,8 @@
     <select id="place" aria-label="Vieta"><option value="">Visas vietas</option></select>
     <select id="sort" aria-label="Kārtot">
       <option value="updated">Jaunākās vispirms</option>
-      <option value="salary">Lielākā alga</option>
+      <option value="salary_desc">Alga: dilstoši</option>
+      <option value="salary_asc">Alga: augoši</option>
       <option value="deadline">Tuvākais termiņš</option>
     </select>
     <label class="chk"><input type="checkbox" id="onlyNew"> tikai jaunās</label>
@@ -169,13 +170,24 @@ function render() {
     (!q || (v.title + " " + v.location).toLocaleLowerCase("lv").includes(q))
   );
 
+  // Mēnešalga bruto (stundas likme × 168 h); null, ja alga nav norādīta
   const monthly = (v) => {
-    const top = v.salary_to ?? v.salary_from ?? 0;
+    const top = v.salary_to ?? v.salary_from ?? null;
+    if (top == null) return null;
     return v.salary_unit === "€/h" ? top * 168 : top;
+  };
+  // Vakances bez algas vienmēr paliek saraksta beigās
+  const bySalary = (dir) => (a, b) => {
+    const x = monthly(a), y = monthly(b);
+    if (x == null && y == null) return 0;
+    if (x == null) return 1;
+    if (y == null) return -1;
+    return dir * (x - y);
   };
   rows.sort({
     updated: (a, b) => b.updated.localeCompare(a.updated),
-    salary: (a, b) => monthly(b) - monthly(a),
+    salary_desc: bySalary(-1),
+    salary_asc: bySalary(1),
     deadline: (a, b) => (a.deadline || "9999").localeCompare(b.deadline || "9999"),
   }[state.sort]);
 

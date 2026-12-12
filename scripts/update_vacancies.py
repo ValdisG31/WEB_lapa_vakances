@@ -40,9 +40,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE_FILE = ROOT / "data" / "ai_cache.json"
 SEEN_FILE = ROOT / "data" / "seen.json"
 OUTPUT_FILE = ROOT / "docs" / "data" / "vacancies.json"
+EMPLOYER_CACHE_FILE = ROOT / "data" / "employers.json"
 
 CKAN_URL = "https://data.gov.lv/dati/api/3/action/package_show?id=vakances"
 DATASET_PAGE = "https://data.gov.lv/dati/lv/dataset/vakances"
+# Uzņēmumu reģistra atvērtie dati (kolonnas: regcode, name, ...)
+EMPLOYER_CSV_URL = (
+    "https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f/"
+    "resource/25e80bf3-f107-4ab4-89ef-251b5b9374e9/download/register.csv"
+)
 IT_CATEGORY_PREFIX = "Informācijas tehnoloģijas"
 TZ = ZoneInfo("Europe/Riga")
 DEFAULT_MODEL = "claude-haiku-5-5"
@@ -161,7 +167,32 @@ def classify_with_claude(titles: list[str], model: str) -> dict[str, bool]:
 
 # ---------------------------------------------------------------- galvenā loģika
 
-def build_vacancy(row: dict, source: str, first_seen: str) -> dict:
+def load_employer_names(regs: set[str]) -> dict[str, str]:
+    """Atgriež {reģ. nr.: uzņēmuma nosaukums}. Trūkstošos meklē Uzņēmumu reģistra datos un kešo."""
+    names: dict[str, str] = load_json(EMPLOYER_CACHE_FILE, {})
+    missing = {r for r in regs if r and r not in names}
+    if missing:
+        print(f"Meklē {len(missing)} darba devēju nosaukumus Uzņēmumu reģistrā…")
+        req = urllib.request.Request(EMPLOYER_CSV_URL, headers=HTTP_HEADERS)
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            reader = csv.DictReader(
+                io.TextIOWrapper(resp, encoding="utf-8-sig", newline=""), delimiter=";"
+            )
+            for row in reader:
+                code = (row.get("regcode") or "").strip()
+                name = (row.get("name") or "").strip()
+                if code in missing and name:
+                    names[code] = name
+                    missing.discard(code)
+                    if not missing:
+                        break
+        for code in missing:
+            names[code] = ""  # nav atrasts – nemēģina katru dienu no jauna
+        save_json(EMPLOYER_CACHE_FILE, dict(sorted(names.items())))
+    return names
+
+
+def build_vacancy(row: dict, source: str, first_seen: str, employers: dict[str, str]) -> dict:
     s_from = to_float(row.get("Alga_no", ""))
     s_to = to_float(row.get("Alga_lidz", ""))
     top = max([v for v in (s_from, s_to) if v is not None], default=None)
@@ -173,6 +204,7 @@ def build_vacancy(row: dict, source: str, first_seen: str) -> dict:
         "title": row["Vakances_nosaukums"].strip(),
         "category": row["Vakances_kategorija"],
         "employer_reg": row.get("Iestades_registracijas_numurs", ""),
+        "employer_name": employers.get(row.get("Iestades_registracijas_numurs", "").strip(), ""),
         "salary_from": s_from,
         "salary_to": s_to,
         "salary_unit": unit,
@@ -233,7 +265,11 @@ def main() -> int:
         if cache.get(normalize_title(r["Vakances_nosaukums"]), {}).get("it")
     ]
 
-    # 3) "jaunums" – kad vakanci redzējām pirmo reizi
+    # 3) darba devēju nosaukumi no Uzņēmumu reģistra
+    regs = {r.get("Iestades_registracijas_numurs", "").strip() for r in official + ai_found}
+    employers = load_employer_names(regs)
+
+    # 4) "jaunums" – kad vakanci redzējām pirmo reizi
     seen: dict = load_json(SEEN_FILE, {})
     vacancies = []
     for source, group in (("kategorija", official), ("mi", ai_found)):
@@ -243,7 +279,7 @@ def main() -> int:
                 continue  # termiņš beidzies
             vid = r["Vakances_Nr"]
             seen.setdefault(vid, today.isoformat())
-            vacancies.append(build_vacancy(r, source, seen[vid]))
+            vacancies.append(build_vacancy(r, source, seen[vid], employers))
 
     active_ids = {v["id"] for v in vacancies}
     seen = {k: v for k, v in seen.items() if k in active_ids}  # neaudzē failu bezgalīgi

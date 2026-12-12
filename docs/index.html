@@ -196,12 +196,14 @@ function card(v) {
     v.work_time ? `<span class="tag">${esc(v.work_time)}</span>` : "",
     v.hours_week ? `<span class="tag">${v.hours_week} h nedēļā</span>` : "",
   ].join("");
+  const employer = v.employer_name ? `<span>🏢 ${esc(v.employer_name)}</span>` : "";
   return `<article class="card">
     <h2><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(niceTitle(v.title))}</a></h2>
     <div class="salary">${salaryText(v)} €<small>${v.salary_unit === "€/h" ? "stundā" : "mēnesī, bruto"}</small></div>
     <div class="meta">
       <span>📍 ${esc(v.location || "—")}</span>
       ${deadline}
+      ${employer}
       <span>Reģ. Nr. ${esc(v.employer_reg)}</span>
       <span>Atjaunota ${fmtDate(v.updated)}</span>
     </div>

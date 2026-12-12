@@ -44,11 +44,22 @@ EMPLOYER_CACHE_FILE = ROOT / "data" / "employers.json"
 
 CKAN_URL = "https://data.gov.lv/dati/api/3/action/package_show?id=vakances"
 DATASET_PAGE = "https://data.gov.lv/dati/lv/dataset/vakances"
-# Uzņēmumu reģistra atvērtie dati (kolonnas: regcode, name, ...)
-EMPLOYER_CSV_URL = (
-    "https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f/"
-    "resource/25e80bf3-f107-4ab4-89ef-251b5b9374e9/download/register.csv"
-)
+# Darba devēju nosaukumu avoti (tiek meklēti pa kārtai, līdz visi numuri atrasti):
+# (URL, reģ. nr. kolonna, nosaukuma kolonna)
+EMPLOYER_SOURCES = [
+    # Uzņēmumu reģistrs
+    (
+        "https://data.gov.lv/dati/dataset/4de9697f-850b-45ec-8bba-61fa09ce932f/"
+        "resource/25e80bf3-f107-4ab4-89ef-251b5b9374e9/download/register.csv",
+        "regcode", "name",
+    ),
+    # Publisko personu un iestāžu saraksts (pašvaldības, ministrijas, valsts iestādes)
+    (
+        "https://data.gov.lv/dati/dataset/2e4926ea-8648-44e6-9227-3cb20604ec31/"
+        "resource/190ba502-08d1-4c4c-b1b9-b58299bf9a9f/download/ppi_public_persons_institutions.csv",
+        "registrationNumber", "name",
+    ),
+]
 IT_CATEGORY_PREFIX = "Informācijas tehnoloģijas"
 TZ = ZoneInfo("Europe/Riga")
 DEFAULT_MODEL = "claude-haiku-5-5"
@@ -171,24 +182,28 @@ def load_employer_names(regs: set[str]) -> dict[str, str]:
     """Atgriež {reģ. nr.: uzņēmuma nosaukums}. Trūkstošos meklē Uzņēmumu reģistra datos un kešo."""
     names: dict[str, str] = load_json(EMPLOYER_CACHE_FILE, {})
     missing = {r for r in regs if r and r not in names}
-    if missing:
-        print(f"Meklē {len(missing)} darba devēju nosaukumus Uzņēmumu reģistrā…")
-        req = urllib.request.Request(EMPLOYER_CSV_URL, headers=HTTP_HEADERS)
+    if not missing:
+        return names
+    for url, code_col, name_col in EMPLOYER_SOURCES:
+        if not missing:
+            break
+        print(f"Meklē {len(missing)} darba devēju nosaukumus: {url.rsplit('/', 1)[-1]}")
+        req = urllib.request.Request(url, headers=HTTP_HEADERS)
         with urllib.request.urlopen(req, timeout=600) as resp:
             reader = csv.DictReader(
                 io.TextIOWrapper(resp, encoding="utf-8-sig", newline=""), delimiter=";"
             )
             for row in reader:
-                code = (row.get("regcode") or "").strip()
-                name = (row.get("name") or "").strip()
+                code = (row.get(code_col) or "").strip()
+                name = (row.get(name_col) or "").strip()
                 if code in missing and name:
                     names[code] = name
                     missing.discard(code)
                     if not missing:
                         break
-        for code in missing:
-            names[code] = ""  # nav atrasts – nemēģina katru dienu no jauna
-        save_json(EMPLOYER_CACHE_FILE, dict(sorted(names.items())))
+    for code in missing:
+        names[code] = ""  # nav atrasts – netiek meklēts atkārtoti (dzēst ierakstu data/employers.json, lai mēģinātu no jauna)
+    save_json(EMPLOYER_CACHE_FILE, dict(sorted(names.items())))
     return names
 
 

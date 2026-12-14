@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-13T21:10+02:00",
-  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-13.csv",
+  "updated_at": "2026-12-14T17:22+02:00",
+  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-14.csv",
   "dataset_page": "https://data.gov.lv/dati/lv/dataset/vakances",
-  "total_rows": 1089,
-  "count_category": 12,
+  "total_rows": 1060,
+  "count_category": 11,
   "count_ai": 17,
   "model": "claude-haiku-5-5",
   "vacancies": [
@@ -176,25 +176,6 @@
       "location": "Bruņinieku iela 72B, Rīga",
       "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471632360",
       "source": "mi",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "id": "261203-76",
-      "title": "INFORMĀCIJAS SISTĒMU ADMINISTRATORS",
-      "category": "Informācijas tehnoloģijas / Telekomunikācijas",
-      "employer_reg": "90009029104",
-      "employer_name": "Neatliekamās medicīniskās palīdzības dienests",
-      "salary_from": 681.0,
-      "salary_to": 1505.0,
-      "salary_unit": "€/mēn.",
-      "load": "Nepilna slodze",
-      "work_time": "Summētais darba laiks",
-      "hours_week": null,
-      "deadline": "2026-12-13",
-      "updated": "2026-12-03",
-      "location": "Laktas iela 8, Rīga",
-      "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471890948",
-      "source": "kategorija",
       "first_seen": "2026-12-12"
     },
     {

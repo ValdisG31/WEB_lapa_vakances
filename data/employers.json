@@ -2,6 +2,7 @@
   "40003032065": "Valsts akciju sabiedrība \"Latvijas dzelzceļš\"",
   "40003052790": "Valsts akciju sabiedrība \"Latvijas Pasts\"",
   "40003466281": "Akciju sabiedrība \"Latvijas valsts meži\"",
+  "40003619950": "Rīgas pašvaldības sabiedrība ar ierobežotu atbildību \"Rīgas satiksme\"",
   "40900026399": "Jūras spēki",
   "40900041735": "Nodokļu un muitas policija",
   "50103237791": "Valsts sabiedrība ar ierobežotu atbildību \"Latvijas Vides, ģeoloģijas un meteoroloģijas centrs\"",
@@ -12,14 +13,19 @@
   "90000024205": "Jēkabpils novada pašvaldība",
   "90000048152": "Siguldas novada pašvaldība",
   "90000056554": "Jūrmalas pašvaldības policija",
+  "90000068977": "Rīgas Tehniskā universitāte",
+  "90000069281": "Valsts ieņēmumu dienests",
   "90000069830": "Centrālā statistikas pārvalde",
   "90000072027": "Valsts policijas koledža",
   "90000086402": "Valsts robežsardze",
   "90000099040": "Valsts policija",
   "90000289913": "Iekšlietu digitālais centrs",
+  "90000794228": "Lauku atbalsta dienests",
   "90001669496": "Valsts sociālās apdrošināšanas aģentūra",
+  "90001733697": "Valsts digitālās attīstības aģentūra",
   "90009029104": "Neatliekamās medicīniskās palīdzības dienests",
   "90009116223": "Bauskas novada pašvaldība",
   "90009225180": "Valsts aizsardzības militāro objektu un iepirkumu centrs",
-  "90011524360": "Rīgas valstspilsētas pašvaldība"
+  "90011524360": "Rīgas valstspilsētas pašvaldība",
+  "90011543130": ""
 }

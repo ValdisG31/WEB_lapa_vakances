@@ -4,6 +4,11 @@
     "model": "claude (sākotnējais saraksts)",
     "date": "2026-12-12"
   },
+  "DATORTĪKLA UZTURĒŠANAS ADMINISTRATORS": {
+    "it": true,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-16"
+  },
   "DATU AIZSARDZĪBAS SPECIĀLISTS": {
     "it": true,
     "model": "claude (sākotnējais saraksts)",
@@ -88,6 +93,16 @@
     "it": false,
     "model": "claude (sākotnējais saraksts)",
     "date": "2026-12-12"
+  },
+  "PROGRAMMATŪRAS ARHITEKTS": {
+    "it": true,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-16"
+  },
+  "SABIEDRĪBAS VESELĪBAS ANALĪTIĶIS": {
+    "it": false,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-16"
   },
   "SILTUMAPGĀDES UN APKURES SISTĒMU TEHNIĶIS": {
     "it": false,

@@ -74,6 +74,16 @@
     "model": "claude (sākotnējais saraksts)",
     "date": "2026-12-12"
   },
+  "INFORMĀCIJAS TEHNOLOĢIJU (IT) PAKALPOJUMU PĀRVALDĪBAS PROCESU VADĪTĀJS": {
+    "it": true,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-18"
+  },
+  "INFORMĀCIJAS TEHNOLOĢIJU ADMINISTRATORS": {
+    "it": true,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-18"
+  },
   "INFORMĀCIJAS TEHNOLOĢIJU PROJEKTU VADĪTĀJS": {
     "it": true,
     "model": "claude (sākotnējais saraksts)",

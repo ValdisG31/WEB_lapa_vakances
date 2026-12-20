@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-19T12:06+02:00",
-  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-19.csv",
+  "updated_at": "2026-12-20T12:12+02:00",
+  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-20.csv",
   "dataset_page": "https://data.gov.lv/dati/lv/dataset/vakances",
-  "total_rows": 1101,
+  "total_rows": 1097,
   "count_category": 15,
   "count_ai": 17,
   "model": "claude-haiku-5-5",

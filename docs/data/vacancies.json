@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-20T12:12+02:00",
-  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-20.csv",
+  "updated_at": "2026-12-21T13:55+02:00",
+  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-21.csv",
   "dataset_page": "https://data.gov.lv/dati/lv/dataset/vakances",
-  "total_rows": 1097,
-  "count_category": 15,
-  "count_ai": 17,
+  "total_rows": 1056,
+  "count_category": 14,
+  "count_ai": 16,
   "model": "claude-haiku-5-5",
   "vacancies": [
     {
@@ -369,25 +369,6 @@
       "first_seen": "2026-12-12"
     },
     {
-      "id": "261209-99",
-      "title": "Datu ANALĪTIĶIS",
-      "category": "Valsts pārvalde",
-      "employer_reg": "90000024205",
-      "employer_name": "Jēkabpils novada pašvaldība",
-      "salary_from": 1300.0,
-      "salary_to": 1300.0,
-      "salary_unit": "€/mēn.",
-      "load": "",
-      "work_time": "",
-      "hours_week": null,
-      "deadline": "2026-12-20",
-      "updated": "2026-12-09",
-      "location": "Rīgas iela 150A, Jēkabpils, Jēkabpils nov.",
-      "url": "https://cvvp.nva.gov.lv/#/pub/vakances/472460748",
-      "source": "mi",
-      "first_seen": "2026-12-12"
-    },
-    {
       "id": "261209-115",
       "title": "INFORMĀCIJAS SISTĒMU ADMINISTRATORS",
       "category": "Cita",
@@ -594,25 +575,6 @@
       "location": "Talejas iela 1, Rīga",
       "url": "https://cvvp.nva.gov.lv/#/pub/vakances/470872394",
       "source": "mi",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "id": "261120-20",
-      "title": "DATU AIZSARDZĪBAS SPECIĀLISTS",
-      "category": "Informācijas tehnoloģijas / Telekomunikācijas",
-      "employer_reg": "90000013606",
-      "employer_name": "Rīgas valstspilsētas pašvaldības Izglītības, kultūras un sporta departaments",
-      "salary_from": 1826.0,
-      "salary_to": 1826.0,
-      "salary_unit": "€/mēn.",
-      "load": "Viena vesela slodze",
-      "work_time": "Normālais darba laiks",
-      "hours_week": 40,
-      "deadline": "2026-12-20",
-      "updated": "2026-11-20",
-      "location": "Krišjāņa Valdemāra iela 5, Rīga",
-      "url": "https://cvvp.nva.gov.lv/#/pub/vakances/470614101",
-      "source": "kategorija",
       "first_seen": "2026-12-12"
     }
   ]

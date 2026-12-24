@@ -64,6 +64,11 @@
     "model": "claude (sākotnējais saraksts)",
     "date": "2026-12-12"
   },
+  "INFORMĀCIJAS SISTĒMU AUDITORS": {
+    "it": true,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-24"
+  },
   "INFORMĀCIJAS SISTĒMU DROŠĪBAS ADMINISTRATORS": {
     "it": true,
     "model": "claude (sākotnējais saraksts)",

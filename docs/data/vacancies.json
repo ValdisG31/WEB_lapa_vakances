@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-27T13:12+02:00",
-  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-27.csv",
+  "updated_at": "2026-12-28T15:15+02:00",
+  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2026-12-28.csv",
   "dataset_page": "https://data.gov.lv/dati/lv/dataset/vakances",
-  "total_rows": 1057,
-  "count_category": 15,
+  "total_rows": 1040,
+  "count_category": 14,
   "count_ai": 17,
   "model": "claude-haiku-5-5",
   "vacancies": [
@@ -594,25 +594,6 @@
       "location": "Čiekurkalna 1. līnija 1 k-4, Rīga",
       "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471370240",
       "source": "mi",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "id": "261127-38",
-      "title": "INFORMĀCIJAS TEHNOLOĢIJU (IT) PAKALPOJUMU VADĪTĀJS",
-      "category": "Informācijas tehnoloģijas / Telekomunikācijas",
-      "employer_reg": "40003032065",
-      "employer_name": "Valsts akciju sabiedrība \"Latvijas dzelzceļš\"",
-      "salary_from": 3500.0,
-      "salary_to": 4000.0,
-      "salary_unit": "€/mēn.",
-      "load": "Viena vesela slodze",
-      "work_time": "Summētais darba laiks",
-      "hours_week": null,
-      "deadline": "2026-12-27",
-      "updated": "2026-11-27",
-      "location": "Vilhelma Purvīša iela 21, Rīga",
-      "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471314426",
-      "source": "kategorija",
       "first_seen": "2026-12-12"
     }
   ]

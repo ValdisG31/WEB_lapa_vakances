@@ -104,6 +104,11 @@
     "model": "claude (sākotnējais saraksts)",
     "date": "2026-12-12"
   },
+  "KVALITĀTES VADĪBAS SISTĒMU SPECIĀLISTS": {
+    "it": false,
+    "model": "claude-haiku-5-5",
+    "date": "2026-12-29"
+  },
   "NODARBINĀTĪBAS ANALĪTIĶIS": {
     "it": false,
     "model": "claude (sākotnējais saraksts)",

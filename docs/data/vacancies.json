@@ -1,10 +1,10 @@
 {
-  "updated_at": "2027-01-01T14:53+02:00",
-  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2027-01-01.csv",
+  "updated_at": "2027-01-02T13:33+02:00",
+  "source_csv": "https://data.gov.lv/dati/dataset/cb6831cb-1d89-44a3-b889-b43c411df4fe/resource/7f68f6fc-a0f9-4c31-b43c-770e97a06fda/download/vakances-2027-01-02.csv",
   "dataset_page": "https://data.gov.lv/dati/lv/dataset/vakances",
-  "total_rows": 779,
+  "total_rows": 771,
   "count_category": 11,
-  "count_ai": 16,
+  "count_ai": 15,
   "model": "claude-haiku-5-5",
   "vacancies": [
     {
@@ -480,25 +480,6 @@
       "location": "Rīgas iela 24, Vecumnieki, Vecumnieku pag., Bauskas nov.",
       "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471718669",
       "source": "kategorija",
-      "first_seen": "2026-12-12"
-    },
-    {
-      "id": "261201-138",
-      "title": "INFORMĀCIJAS TEHNOLOĢIJU STRUKTŪRVIENĪBAS VADĪTĀJS /DIREKTORS",
-      "category": "Transports / Loģistika",
-      "employer_reg": "40003052790",
-      "employer_name": "Valsts akciju sabiedrība \"Latvijas Pasts\"",
-      "salary_from": 5000.0,
-      "salary_to": 5000.0,
-      "salary_unit": "€/mēn.",
-      "load": "Viena vesela slodze",
-      "work_time": "Normālais darba laiks",
-      "hours_week": null,
-      "deadline": "2027-01-01",
-      "updated": "2026-12-02",
-      "location": "Ziemeļu iela 10, Lidosta \"Rīga\", Mārupes pag., Mārupes nov.",
-      "url": "https://cvvp.nva.gov.lv/#/pub/vakances/471613239",
-      "source": "mi",
       "first_seen": "2026-12-12"
     },
     {
